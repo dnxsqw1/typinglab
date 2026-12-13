@@ -38,12 +38,16 @@ function pauseRun(run){
   run.phase='paused';run.message='На паузе. Вернись в ту же вкладку, поставь курсор после последнего символа и нажми «Продолжить» в расширении.';
   void chrome.action.setBadgeText({text:'II'}).catch(()=>{});
 }
-async function awaitEditor(run){
+async function awaitEditor(run,forceCheck=false){
   for(;;){
     if(run.stop)throw new Error(run.stop);
     if(run.phase==='paused'){await sleep(250,run);continue;}
     if(run.readyAt>performance.now()){await sleep(Math.min(250,run.readyAt-performance.now()),run);continue;}
-    try{await ensureFocus(run);}catch(e){if(!(e instanceof FocusWait))throw e;pauseRun(run);continue;}
+    const now=performance.now();
+    if(forceCheck||!run.lastFocusCheck||now-run.lastFocusCheck>=600){
+      try{await ensureFocus(run);run.lastFocusCheck=performance.now();}
+      catch(e){if(!(e instanceof FocusWait))throw e;pauseRun(run);continue;}
+    }
     if(run.phase==='paused')continue;
     return;
   }
@@ -84,18 +88,20 @@ async function play(run,text,wpm,demoRange=null){
       if(!await sleep(1000,run))throw new Error(run.stop);
     }
     run.phase='typing';
-    await awaitEditor(run);
+    await awaitEditor(run,true);
     run.message='Набор идёт. При смене вкладки он встанет на паузу.';
     await chrome.action.setBadgeText({text:'REC'});
     let nextAt=performance.now();
     for(const event of (demoRange?demoPlan(text,wpm,demoRange):plan(text,wpm))){
-      // Never rush a backlog after slow rendering or an interrupted tab.
       if(event.kind==='pause')run.message='Пауза демо: '+Math.round(event.ms/1000)+' с.';
-      nextAt=Math.max(nextAt,performance.now())+Math.max(16,event.ms);
+      nextAt+=Math.max(16,event.ms);
+      const now=performance.now();
+      if(now-nextAt>1000)nextAt=now;
       while(nextAt-performance.now()>0){
         if(!await sleep(Math.min(60000,nextAt-performance.now()),run))throw new Error(run.stop);
       }
-      await awaitEditor(run);
+      await awaitEditor(run,event.kind==='pause');
+      if(run.readyAt>0){nextAt=performance.now();run.readyAt=0;}
       if(event.kind==='pause')continue;
       if(run.stop)throw new Error(run.stop);
       await sendKey(run,event);
