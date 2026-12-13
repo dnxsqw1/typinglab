@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Typing Lab</title>
+<style>
+*{box-sizing:border-box}body{width:365px;padding:16px;margin:0;font:14px/1.45 system-ui;color:#24244b;background:#f8f8ff}h1{font-size:21px;margin:0}p{margin:8px 0}.muted{color:#555a75}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}label{display:block;font-weight:650}button,textarea,select,input{font:inherit}textarea,select,input[type=number]{background:white;border:1px solid #d5d5e6;border-radius:7px;padding:5px 7px;color:inherit}textarea,select{width:100%;margin:4px 0}textarea{resize:vertical;min-height:88px}button{background:#4146b5;color:white;border:0;border-radius:7px;padding:7px 10px;cursor:pointer}button:disabled{opacity:.55}button.secondary{color:#32366f;background:#eaeafa}input[type=number]{width:65px}#stop{background:#862951}#name,#status{overflow-wrap:anywhere}summary{cursor:pointer;color:#393d9a}small{color:#535873}fieldset{border:0;padding:0;margin:0;min-width:0}[hidden]{display:none!important}
+</style>
+<h1>Typing Lab</h1><p id="name" class="muted">Проверяю открытую вкладку…</p>
+<p id="status" role="status"></p>
+<div class="row"><button id="resume" hidden>Продолжить</button><button id="stop" hidden>Стоп</button></div>
+<fieldset id="editor">
+<label for="mode">Режим</label><select id="mode"><option value="show">С видимыми исправлениями</option><option value="plain">Обычный перенос без ошибок</option></select>
+<p class="muted" id="instruction"></p>
+<label for="text">Текст</label><textarea id="text" rows="5" spellcheck="false" placeholder="Вставь свой текст сюда"></textarea>
+<div class="row"><label for="rate">Слов/мин</label><input id="rate" type="number" value="35" min="0" step="any"></div>
+<div class="row" id="pauses"><label for="min">Длинные паузы, сек.</label><input id="min" type="number" aria-label="Минимальная пауза" min="0" max="600" value="0">–<input id="max" type="number" aria-label="Максимальная пауза" min="0" max="600" value="0"></div>
+<p id="eta" class="muted"></p><button id="start" disabled>Начать набор</button> <button class="secondary" id="example">Вставить пример</button>
+</fieldset>
+<details id="history" hidden><summary>Недавние документы</summary><select id="recent" aria-label="Недавние документы"></select><div class="row"><button class="secondary" id="open">Открыть</button><button class="secondary" id="clear">Очистить список</button></div></details>
+<script src="popup.js"></script>
+</html>

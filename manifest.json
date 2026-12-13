@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Typing Lab · Google Docs",
+  "version": "0.3.1",
+  "minimum_chrome_version": "118",
+  "description": "Вводит текст по символам в выбранной пользователем вкладке Google Docs.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk7BYSZuOBo2FSNBa6mErR8KFAO1X/G5cEJa7XId4CASXd9F0uuSw5RkdelA5BeOGA9+qBtYeneNVr8BxS1hNf4t+0iEtUGjhhw+qy2BzOok7I0E1tkoOpqZt35Bmxg0KC1AphwHeY7A4wU8VZFkfnyx1JQiFQ8Uijc/j+oXF9mNmPixwo2t6RRY7x3V39COwmoxgrQo24AZJ9HtI1lc6y0dCb8oLRjtjoMxYoW8XsyBl/6VXmJHr5DXFEWKf80vUgMUkN+yIPu6KDpNjdGGxPZDDyS17IXG+Fg5OKqvO8r+B1Y7Dl7rHfHtcXdVCxNohRmeBY9nmnMdYR/C4ASg1SQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "debugger",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Typing Lab",
+    "default_popup": "popup.html"
+  }
+}
